@@ -1,0 +1,73 @@
+name: Testes E2E (Cypress + BDD)
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+  schedule:
+    - cron: '30 11 * * 1-5' # dias úteis, 08h30 (Brasília)
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  testes:
+    name: Executar cenários BDD
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Verificar tipagem (TypeScript)
+        run: npm ci && npm run lint:types
+
+      - name: Executar testes no Chrome
+        uses: cypress-io/github-action@v6
+        with:
+          browser: chrome
+          install: false
+
+      - name: Guardar prints das falhas
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: prints-das-falhas
+          path: cypress/screenshots/
+          retention-days: 14
+
+      - name: Guardar relatório
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: relatorio-cucumber
+          path: relatorio/
+          retention-days: 14
+
+      - name: Preparar relatório para o GitHub Pages
+        if: always() && github.ref == 'refs/heads/main'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: relatorio/
+
+  publicar-relatorio:
+    name: Publicar relatório
+    needs: testes
+    if: always() && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

@@ -1,0 +1,35 @@
+{
+  "name": "projeto-cypress-bdd",
+  "version": "1.0.0",
+  "description": "Testes E2E com Cypress + Cucumber (BDD em português) na loja Swag Labs, com CI e relatório publicado",
+  "scripts": {
+    "test": "cypress run",
+    "test:smoke": "cypress run --env tags=@smoke",
+    "test:chrome": "cypress run --browser chrome",
+    "cy:open": "cypress open",
+    "lint:types": "tsc --noEmit"
+  },
+  "author": "Lafaiete Rodrigues Machado",
+  "license": "MIT",
+  "devDependencies": {
+    "@badeball/cypress-cucumber-preprocessor": "^28.0.1",
+    "@bahmutov/cypress-esbuild-preprocessor": "^2.2.8",
+    "@types/node": "^26.6.11",
+    "cypress": "^16.5.0",
+    "esbuild": "^0.28.2",
+    "typescript": "^7.0.2"
+  },
+  "cypress-cucumber-preprocessor": {
+    "stepDefinitions": "cypress/support/step_definitions/**/*.ts",
+    "filterSpecs": true,
+    "omitFiltered": true,
+    "html": {
+      "enabled": true,
+      "output": "relatorio/index.html"
+    },
+    "json": {
+      "enabled": true,
+      "output": "relatorio/cucumber-report.json"
+    }
+  }
+}
