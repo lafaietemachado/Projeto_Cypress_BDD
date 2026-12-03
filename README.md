@@ -3,7 +3,7 @@
 [![Testes E2E](https://github.com/lafaietemachado/Projeto_Cypress_BDD/actions/workflows/testes-e2e.yml/badge.svg)](https://github.com/lafaietemachado/Projeto_Cypress_BDD/actions/workflows/testes-e2e.yml)
 [![Relatório](https://img.shields.io/badge/relat%C3%B3rio-ver%20online-23D96C?logo=cucumber&logoColor=white)](https://lafaietemachado.github.io/Projeto_Cypress_BDD/)
 
-Projeto de portfólio com **24 cenários BDD** escritos em português (Dado / Quando / Então) e automatizados com **Cypress + Cucumber** na [Swag Labs](https://www.saucedemo.com), uma loja virtual feita para treino de automação.
+Projeto de portfólio com **25 cenários BDD** escritos em português (Dado / Quando / Então) e automatizados com **Cypress + Cucumber** na [Swag Labs](https://www.saucedemo.com), uma loja virtual feita para treino de automação.
 
 **Autor:** Lafaiete Rodrigues Machado, QA Engineer · [LinkedIn](https://www.linkedin.com/in/lafaietemachado)
 
@@ -30,7 +30,7 @@ Projeto de portfólio com **24 cenários BDD** escritos em português (Dado / Qu
 - **GitHub Actions**: roda no Chrome a cada push e nos dias úteis
 - **GitHub Pages**: publica o relatório do Cucumber da última execução
 
-## ✅ Cenários (24)
+## ✅ Cenários (25)
 
 | Funcionalidade | Cenários |
 |---|---|
@@ -38,7 +38,7 @@ Projeto de portfólio com **24 cenários BDD** escritos em português (Dado / Qu
 | **Carrinho** (4) | adicionar vários produtos · remover da vitrine · conferir nome e preço no carrinho · carrinho mantido após recarregar a página |
 | **Ordenação** (4) | nome A→Z · nome Z→A · menor preço · maior preço |
 | **Checkout** (7) | compra completa com 3 combinações de produtos conferindo subtotal, imposto e total · nome, sobrenome e CEP obrigatórios · cancelar e voltar ao carrinho |
-| **Bugs conhecidos** (2) | fotos repetidas para o `problem_user` · cada produto com foto própria para o `standard_user` |
+| **Bugs conhecidos** (3) | 🐞 **subtotal com erro de arredondamento** (defeito real, encontrado por esta automação) · fotos repetidas para o `problem_user` · cada produto com foto própria para o `standard_user` |
 
 Exemplo de cenário (`checkout.feature`):
 
@@ -56,8 +56,21 @@ Esquema do Cenário: Comprar e conferir o resumo com imposto de 8%: <produtos>
     | produtos                                    | subtotal | imposto | total |
     | Sauce Labs Backpack                         | 29.99    | 2.40    | 32.39 |
     | Sauce Labs Backpack, Sauce Labs Bike Light  | 39.98    | 3.20    | 43.18 |
-    | Sauce Labs Fleece Jacket, Sauce Labs Onesie | 57.98    | 4.64    | 62.62 |
+    | Sauce Labs Bolt T-Shirt, Sauce Labs Onesie  | 23.98    | 1.92    | 25.90 |
 ```
+
+## 🐞 Bug encontrado pela automação
+
+Na primeira execução, o cenário de compra com **Sauce Labs Fleece Jacket ($49.99) + Sauce Labs Onesie ($7.99)** falhou:
+
+| | Valor |
+|---|---|
+| **Esperado** | `Item total: $57.98` |
+| **Obtido** | `Item total: $57.980000000000004` |
+
+**Causa provável:** a loja soma os preços em ponto flutuante (JavaScript) e mostra o subtotal sem arredondar para 2 casas. O imposto e o total aparecem certos, então o erro é só na exibição do subtotal.
+
+**O que foi feito:** o defeito foi registrado como cenário em `bugs-conhecidos.feature`, que comprova o comportamento atual. Se a loja corrigir, esse cenário falha e avisa que o bug foi resolvido. O fluxo de compra principal segue validado com outras combinações de produtos.
 
 ## 📁 Estrutura
 

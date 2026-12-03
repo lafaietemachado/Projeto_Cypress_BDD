@@ -35,3 +35,7 @@ Then('vejo a confirmação {string}', (mensagem: string) => {
 Then('estou no carrinho', () => {
   cy.location('pathname').should('eq', '/cart.html');
 });
+
+Then('o subtotal aparece como {string}', (texto: string) => {
+  CheckoutPage.subtotal().should('have.text', texto);
+});

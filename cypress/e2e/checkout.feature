@@ -22,7 +22,7 @@ Funcionalidade: Finalizar compra
       | produtos                                       | subtotal | imposto | total  |
       | Sauce Labs Backpack                            | 29.99    | 2.40    | 32.39  |
       | Sauce Labs Backpack, Sauce Labs Bike Light     | 39.98    | 3.20    | 43.18  |
-      | Sauce Labs Fleece Jacket, Sauce Labs Onesie    | 57.98    | 4.64    | 62.62  |
+      | Sauce Labs Bolt T-Shirt, Sauce Labs Onesie     | 23.98    | 1.92    | 25.90  |
 
   Esquema do Cenário: Exigir os dados obrigatórios do cliente: <campo>
     Dado que tenho no carrinho os produtos "Sauce Labs Backpack"
